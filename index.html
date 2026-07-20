@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Math Game Perkalian</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="h-full">
+
+<div class="game-container h-full p-4">
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <div id="dashboard" class="max-w-2xl mx-auto">
+
+        <div class="card p-8 fade-in">
+
+            <div class="text-center mb-8">
+
+                <h1 class="text-4xl font-bold text-gray-800">
+                    Math Game
+                </h1>
+
+                <p class="text-gray-600">
+                    Latihan Perkalian Interaktif
+                </p>
+
+            </div>
+
+            <div class="space-y-6">
+
+                <!-- Kelas -->
+
+                <div>
+
+                    <label class="block mb-2">
+
+                        Pilih Kelas
+
+                    </label>
+
+                    <select id="kelas-select"
+                        class="w-full p-3 border rounded-lg">
+
+                        <option value="">
+                            -- Pilih Kelas --
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Nama -->
+
+                <div>
+
+                    <label class="block mb-2">
+
+                        Pilih Nama
+
+                    </label>
+
+                    <select id="nama-select"
+                        class="w-full p-3 border rounded-lg"
+                        disabled>
+
+                        <option value="">
+                            -- Pilih Nama --
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Simpan -->
+
+                <div class="flex items-center">
+
+                    <input
+                        id="simpan-riwayat"
+                        type="checkbox">
+
+                    <label class="ml-2">
+
+                        Simpan Riwayat
+
+                    </label>
+
+                </div>
+
+                <!-- Mode -->
+
+                <div>
+
+                    <label class="block mb-2">
+
+                        Mode
+
+                    </label>
+
+                    <label class="block">
+
+                        <input
+                            type="radio"
+                            name="mode"
+                            value="cepat">
+
+                        Mode Cepat
+
+                    </label>
+
+                    <label class="block">
+
+                        <input
+                            type="radio"
+                            name="mode"
+                            value="lengkap">
+
+                        Mode Lengkap
+
+                    </label>
+
+                </div>
+
+                <!-- Level -->
+
+                <div>
+
+                    <label class="block mb-2">
+
+                        Level
+
+                    </label>
+
+                    <select
+                        id="level-select"
+                        class="w-full p-3 border rounded-lg"
+                        disabled>
+
+                        <option value="">
+                            -- Pilih Level --
+                        </option>
+
+                        <option value="1">
+                            Level 1
+                        </option>
+
+                        <option value="2">
+                            Level 2
+                        </option>
+
+                        <option value="3">
+                            Level 3
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button
+                    id="mulai-btn"
+                    class="btn-primary w-full text-white py-4 rounded-lg"
+                    disabled>
+
+                    MULAI
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= GAME ================= -->
+
+    <div
+        id="game-screen"
+        class="hidden max-w-4xl mx-auto">
+
+        <div class="card p-8">
+
+            <div class="flex justify-between">
+
+                <div>
+
+                    <h2 id="player-info"></h2>
+
+                    <p id="game-info"></p>
+
+                </div>
+
+                <div>
+
+                    <div id="timer"
+                        class="text-3xl font-bold text-red-600">
+
+                        10:00
+
+                    </div>
+
+                    <div id="progress-info"></div>
+
+                </div>
+
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mt-8">
+
+                <div class="bg-green-50 rounded-lg p-4 text-center">
+
+                    <div id="accuracy"
+                        class="text-2xl font-bold">
+
+                        100%
+
+                    </div>
+
+                    Akurasi
+
+                </div>
+
+                <div class="bg-red-50 rounded-lg p-4 text-center">
+
+                    <div id="errors"
+                        class="text-2xl font-bold">
+
+                        0/5
+
+                    </div>
+
+                    Salah
+
+                </div>
+
+            </div>
+
+            <div class="text-center mt-8">
+
+                <div
+                    id="question"
+                    class="text-6xl font-bold">
+
+                    7 × 8 = ?
+
+                </div>
+
+                <input
+                    id="answer-input"
+                    type="number"
+                    class="text-4xl border-2 rounded-lg text-center mt-6 p-4 w-52">
+
+            </div>
+
+            <div class="text-center mt-8">
+
+                <button
+                    id="submit-btn"
+                    class="btn-primary text-white py-3 px-8 rounded-lg">
+
+                    SUBMIT
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= REPORT ================= -->
+
+    <div
+        id="report-screen"
+        class="hidden max-w-2xl mx-auto">
+
+        <div class="card p-8">
+
+            <div class="text-center">
+
+                <h2 class="text-3xl font-bold">
+
+                    Laporan
+
+                </h2>
+
+                <div
+                    id="status-badge"
+                    class="mt-4">
+
+                </div>
+
+            </div>
+
+            <div
+                id="report-content"
+                class="mt-6">
+
+            </div>
+
+            <div class="flex gap-3 mt-8">
+
+                <button
+                    id="retry-btn"
+                    class="btn-secondary flex-1 text-white py-3 rounded-lg">
+
+                    Ulangi
+
+                </button>
+
+                <button
+                    id="next-level-btn"
+                    class="btn-primary flex-1 text-white py-3 rounded-lg hidden">
+
+                    Level Berikutnya
+
+                </button>
+
+                <button
+                    id="home-btn"
+                    class="bg-gray-500 flex-1 text-white py-3 rounded-lg">
+
+                    Home
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
